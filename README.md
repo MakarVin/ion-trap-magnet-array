@@ -2,7 +2,7 @@
 
 ## Motivation
 
-The ABaQuS lab at Oxford is building a quantum computer using a chain of 8–10 Ba-137+ ions confined in a Paul trap. Each ion encodes a qubit in its internal energy levels, and a uniform magnetic field is needed to define the quantisation axis — splitting the Zeeman sublevels so that laser-driven quantum gates can address them coherently.
+The ABaQuS lab at Oxford is building a quantum computer using a chain of 8–10 Ba-137+ ions confined in a Paul trap. Each ion encodes a qubit in its internal energy levels, and a uniform magnetic field is needed to define the quantisation axis laser-driven quantum gates can address qubits coherently.
 
 A key requirement is field uniformity. The ions are separated by ~5 µm over a total chain length of ~50 µm, and any variation in the magnetic field between ions shifts their qubit transition frequencies relative to each other. For coherent multi-qubit operations, this frequency mismatch must be kept to the kHz level or below.
 
@@ -35,7 +35,7 @@ The 60° gap at the top of the arc provides optical access for the laser beams n
 
 ### Why a cylinder, not a flat array?
 
-The project began with a flat linear Halbach array (8 magnets in a row) and iterated toward a cylindrical geometry. The key insight is that a perfect Halbach cylinder produces an analytically uniform field inside the bore — the uniformity is guaranteed by symmetry, not by being far from the magnets. A flat array has inherent ripple from the discrete magnet spacing, and the field decays rapidly with distance from the surface.
+The project began with a flat linear Halbach array (8 magnets in a row) and iterated toward a cylindrical geometry. A flat array has inherent ripple in magnetic field from the discrete magnet spacing, and the field decays rapidly with distance from the surface. These are mitigated by a cylindrical array.
 
 | Geometry | Field at ion position | 50 µm variation |
 |----------|----------------------|-----------------|
@@ -82,9 +82,9 @@ With g_F = 1/2 for the F = 2 ground state and μ_B/h ≈ 14 GHz/T:
 Δf/ΔB = 0.5 × 14 MHz/mT = 7 MHz/mT
 ```
 
-At 163.6 mT with 0.000112% variation: ΔB ≈ 0.000183 mT, giving ~1.3 kHz frequency shift across the chain. This is within the regime where coherent multi-qubit gates are feasible..
+At 163.6 mT with 0.000112% variation: ΔB ≈ 0.000183 mT, giving ~1.3 kHz frequency shift across the chain. This is within the regime where coherent multi-qubit gates are feasible.
 
-For the ground-level clock transition (m_F = 0 → m_F = 0, ~8 GHz splitting), the sensitivity is second-order in B, making it even more tolerant of field non-uniformity. The metastable-level qubit has a larger g-factor and is the most sensitive encoding to field variations.
+For the ground-level clock transition, the sensitivity is second-order in B, making it even more tolerant of field non-uniformity. The metastable-level qubit has a larger g-factor and is the most sensitive encoding to field variations.
 
 ## Mechanical design
 
@@ -111,13 +111,13 @@ Two end caps bolt onto the housing faces, retaining the magnets and providing mo
 
 The magnets are diametrically magnetised — the north-south axis runs across the diameter, perpendicular to the cylinder length. Each magnet body extends along the bore axis (z), but its magnetisation points sideways in the xy plane at angle 2*a* where *a* is its angular position.
 
-Magnets should be installed sequentially around the arc, starting at 120° and working toward 60°. The forces between adjacent magnets are strong and oppose correct placement — hold each magnet firmly until fully seated.
+Magnets should be installed sequentially around the arc, starting at 120° and working toward 60°, as seen in the engineering drawing.
 
 ## Discussion
 
 ### Wire routing and parasitic fields
 
-Current-carrying leads produce their own magnetic field, which could disturb the uniform field at the ion position. Analysis showed that at 1 A and ~25 mm distance, a single lead wire produces ~0.008 mT — small compared to the 163.6 mT Halbach field, but potentially significant for the ~0.0002 mT uniformity budget.
+Current-carrying leads produce their own magnetic field, which could disturb the uniform field at the ion position. Analysis showed that at 1 A and ~25 mm distance, a single lead wire produces ~0.008 mT, which is small compared to the 163.6 mT Halbach field, but potentially significant for the ~0.0002 mT uniformity budget.
 
 The solution is twisted-pair routing: twisting the feed and return wires together with a ~5 mm pitch causes their fields to cancel at distances much larger than the twist pitch. Simulation of this effect confirms that twisted-pair wiring produces negligible field disturbance at the ion position, while a single untwisted wire introduces a measurable asymmetry.
 
@@ -130,14 +130,14 @@ In a real experiment, this would be managed by thermal shielding between the coi
 
 ### Magnet tolerance sensitivity
 
-If a single magnet is misaligned by 5° from its ideal Halbach angle, or is a weaker grade (N48 instead of N52), the field uniformity at the bore centre degrades. The sensitivity varies by magnet position — magnets near the gap edges have the largest effect because they have fewer neighbours to average out the error. This could be quantified with a perturbation sweep, rotating each magnet individually and recording the resulting variation.
+If a single magnet is misaligned by 5° from its ideal Halbach angle, or is a weaker grade (N48 instead of N52), the field uniformity at the bore centre degrades. The sensitivity varies by magnet position. Magnets near the gap edges have the largest effect because they have fewer neighbours to average out the error. This could be quantified with a perturbation sweep, rotating each magnet individually and recording the resulting variation.
 
 ### Gap angle optimisation
 
 The 60° gap in the housing represents a design compromise. Sweeping the gap from 0° (full cylinder) to 150° with constant magnet angular density shows that field strength drops roughly linearly with gap angle, while uniformity at the bore centre is relatively insensitive up to ~90°. Beyond that, the missing magnets begin to significantly distort the field pattern inside the bore.
 
-For Ba-137+, multiple laser beams at different wavelengths need optical access (493 nm for cooling, 650 nm for repumping, 532 nm and 614 nm for other transitions, and 1762 nm for the optical qubit). The 42° physical gap accommodates this while preserving >80% of the full-cylinder field performance.
+For Ba-137+, multiple laser beams at different wavelengths need optical access (493 nm for cooling, 650 nm for repumping, 532 nm and 614 nm for other transitions, and 1762 nm for the optical qubit). The 24° physical gap accommodates this while preserving >80% of the full-cylinder field performance.
 
 ### Scaling considerations
 
-The Halbach cylinder field inside the bore is independent of absolute scale for a continuous magnetisation — doubling all dimensions preserves uniformity. For discrete magnets, the field strength at the bore centre scales roughly as 1/r for the ring radius, so making the assembly larger weakens the field. The current bore radius of 21.5 mm was chosen to leave space for a realistic ion trap assembly (blade-type Paul traps are typically 40–60 mm long including mounts). Shrinking the bore would strengthen the field but may not accommodate the trap hardware.
+The Halbach cylinder field inside the bore is independent of absolute scale for a continuous magnetisation. For discrete magnets, the field strength at the bore centre scales roughly as 1/r for the ring radius, so making the assembly larger weakens the field. The current bore radius of 21.5 mm was chosen to leave some space for a possible ion trap. Shrinking the bore would strengthen the field but may not accommodate the trap hardware. For specific applications the design can easily be scaled up and current dimensions are a proof of concept.
